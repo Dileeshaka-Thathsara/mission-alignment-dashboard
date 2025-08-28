@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Alignment Protocol</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 30%, #16213e 70%, #0f3460 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-flow 4s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: #00ffff;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .protocol-info {
+            text-align: center;
+            color: #ff00ff;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+        
+        @keyframes gradient-flow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .assessment-section {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .assessment-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff66, #00ffff);
+            z-index: -1;
+            border-radius: 20px;
+            animation: border-rotation 6s linear infinite;
+        }
+        
+        @keyframes border-rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .metric-item {
+            background: rgba(0, 20, 40, 0.9);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-item:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            transform: translateY(-2px);
+            cursor: pointer;
+        }
+        
+        .metric-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .metric-icon {
+            font-size: 1.5rem;
+            margin-right: 12px;
+        }
+        
+        .metric-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #00ffff;
+        }
+        
+        .metric-description {
+            font-size: 0.9rem;
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .explanation {
+            background: rgba(255, 255, 0, 0.05);
+            border: 1px solid rgba(255, 255, 0, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #ffff88;
+            animation: explanation-reveal 0.3s ease-out;
+        }
+        
+        @keyframes explanation-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scale-container {
+            position: relative;
+        }
+        
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        .scale-input {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #ff0066 0%, #ff9900 25%, #ffff00 50%, #66ff00 75%, #00ff66 100%);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+        
+        .scale-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            border: 2px solid #fff;
+        }
+        
+        .scale-input::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+        }
+        
+        .scale-value {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            background: rgba(0, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #00ffff;
+            font-weight: 700;
+        }
+        
+        .analyze-btn {
+            display: block;
+            width: 350px;
+            margin: 40px auto;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 30px;
+            color: #000;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            animation: button-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes button-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(255, 0, 255, 0.7); }
+        }
+        
+        .analyze-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            animation: none;
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.8);
+        }
+        
+        .results-section {
+            display: none;
+            margin-top: 50px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .radar-container {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ffff;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .radar-title {
+            text-align: center;
+            color: #00ffff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .radar-chart {
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .score-display {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff00ff;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .score-title {
+            color: #ff00ff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .score-circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        
+        .score-bg {
+            fill: none;
+            stroke: #333;
+            stroke-width: 12;
+        }
+        
+        .score-progress {
+            fill: none;
+            stroke-width: 12;
+            stroke-linecap: round;
+            transition: stroke-dasharray 2s ease-in-out;
+        }
+        
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+        
+        .score-label {
+            font-size: 1.1rem;
+            color: #cccccc;
+        }
+        
+        .ai-console {
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #ffff00;
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-console::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffff00, transparent);
+            animation: scan-line 4s infinite;
+        }
+        
+        @keyframes scan-line {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .console-header {
+            color: #ffff00;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            animation: status-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes status-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .console-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .interpretation {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+        
+        .strategy {
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 4px solid #00ffff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .strategy-title {
+            color: #00ffff;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .motivational-quote {
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #ff00ff;
+            margin: 25px 0;
+            padding: 20px;
+            border: 1px dashed #ff00ff;
+            border-radius: 10px;
+            background: rgba(255, 0, 255, 0.05);
+        }
+        
+        .save-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .save-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 0, 0.2);
+            border: 2px solid #ffff00;
+            border-radius: 20px;
+            color: #ffff00;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .save-btn:hover {
+            background: rgba(255, 255, 0, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 0, 0.4);
+        }
+        
+        .weakness-analysis {
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 4px solid #ff4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .weakness-title {
+            color: #ff4444;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .radar-chart {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧭 MISSION ALIGNMENT PROTOCOL</h1>
+            <div class="subtitle">Advanced Psychological Assessment System</div>
+            <div class="protocol-info">9-Dimension Analysis • 1-5 Scale • AI-Powered Insights</div>
+        </div>
+        
+        <div class="assessment-section">
+            <div class="metrics-grid">
+                <div class="metric-item" onclick="showExplanation('identity')">
+                    <div class="metric-header">
+                        <span class="metric-icon">🧠</span>
+                        <span class="metric-title">Identity Fracture</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I act today as the person I want to become?
+                    </div>
+                    <div class="explanation" id="identity-explanation" style="display: none;">
+                        <strong>Hidden Cause:</strong> You're running two selves - Clinical Soldier (efficient, rule-following) vs Philosopher-Engineer-Missionary (independent, future-driven). Over time, if not integrated, one cannibalizes the other → existential fatigue. Symptom: hollow feeling even when "winning."
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Not at all</span>
+                            <span>Fully aligned</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="identity">
+                        <div class="scale-value" id="identity-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item" onclick="showExplanation('resentment')">
+                    <div class="metric-header">
+                        <span class="metric-icon">😤</span>
+                        <span class="metric-title">Resentment</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I waste energy in anger/bitterness? (reverse scored)
+                    </div>
+                    <div class="explanation" id="resentment-explanation" style="display: none;">
+                        <strong>Hidden Cause:</strong> Daily friction against the system builds chronic low-level resentment. This background resentment consumes cognitive energy even when not actively angry, corroding joy in mission-related work. Dangerous because it's subtle.
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Fully resentful</span>
+                            <span>No resentment</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="resentment">
+                        <div class="scale-value" id="resentment-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item" onclick="showExplanation('values')">
+                    <div class="metric-header">
+                        <span class="metric-icon">🎯</span>
+                        <span class="metric-title">Value Drift</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I act in alignment with freedom/creativity/independence?
+                    </div>
+                    <div class="explanation" id="values-explanation" style="display: none;">
+                        <strong>Hidden Cause:</strong> Spending most waking time in misaligned value systems creates osmosis. You slowly internalize "normal" metrics (status, exams, praise) while deeper mission shrinks to hobby-status. Not abrupt shift, but slow erosion - the contamination you fear.
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Betrayed values</span>
+                            <span>Fully aligned</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="values">
+                        <div class="scale-value" id="values-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item" onclick="showExplanation('bandwidth')">
+                    <div class="metric-header">
+                        <span class="metric-icon">⏰</span>
+                        <span class="metric-title">Bandwidth Erosion</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I lose my prime time to low-value noise? (reverse scored)
+                    </div>
+                    <div class="explanation" id="bandwidth-explanation" style="display: none;">
+                        <strong>Hidden Cause:</strong> Hospitals = high stimulus environments (noise, patients, interruptions). After 10+ hours, not enough clean bandwidth for mission tasks. Risk: mistaking exhaustion for incapacity → "maybe I'm not as sharp." This false belief calcifies over time.
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Lost to noise</span>
+                            <span>Protected focus</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="bandwidth">
+                        <div class="scale-value" id="bandwidth-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-header">
+                        <span class="metric-icon">🧪</span>
+                        <span class="metric-title">Dopamine Dysregulation</span>
+                    </div>
+                    <div class="metric-description">
+                        Did cheap dopamine dominate my day? (reverse scored)
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Fully hijacked</span>
+                            <span>Disciplined</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="dopamine">
+                        <div class="scale-value" id="dopamine-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-header">
+                        <span class="metric-icon">💭</span>
+                        <span class="metric-title">Emotional Flattening</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I feel lifeless or detached?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Totally flat</span>
+                            <span>Engaged/curious</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="emotional">
+                        <div class="scale-value" id="emotional-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-header">
+                        <span class="metric-icon">🚀</span>
+                        <span class="metric-title">Mission Alienation</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I forget the "why" behind my path?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Lost/confused</span>
+                            <span>Deeply aligned</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="mission">
+                        <div class="scale-value" id="mission-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-header">
+                        <span class="metric-icon">😴</span>
+                        <span class="metric-title">Sleep Quality</span>
+                    </div>
+                    <div class="metric-description">
+                        Hours + restfulness (objective + subjective)
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Poor/insufficient</span>
+                            <span>Excellent</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="sleep">
+                        <div class="scale-value" id="sleep-value">3</div>
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <div class="metric-header">
+                        <span class="metric-icon">⚡</span>
+                        <span class="metric-title">Energy Levels</span>
+                    </div>
+                    <div class="metric-description">
+                        Did I sustain focus/clarity throughout the day?
+                    </div>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Drained</span>
+                            <span>Strong all day</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="3" class="scale-input" id="energy">
+                        <div class="scale-value" id="energy-value">3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="analyze-btn" onclick="runAnalysis()">🔬 RUN ALIGNMENT ANALYSIS</button>
+        
+        <div class="results-section" id="results">
+            <div class="dashboard">
+                <div class="radar-container">
+                    <div class="radar-title">ALIGNMENT RADAR</div>
+                    <canvas class="radar-chart" id="radarCanvas" width="350" height="350"></canvas>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-title">TOTAL SCORE</div>
+                    <div class="score-circle">
+                        <svg>
+                            <circle cx="100" cy="100" r="80" class="score-bg"></circle>
+                            <circle cx="100" cy="100" r="80" class="score-progress" id="total-progress"></circle>
+                        </svg>
+                        <div class="score-text" id="total-score">0</div>
+                    </div>
+                    <div class="score-label" id="score-range">out of 45</div>
+                </div>
+            </div>
+            
+            <div class="ai-console">
+                <div class="console-header">🤖 AI MISSION ANALYSIS</div>
+                <div class="console-content" id="console-output">
+                    <!-- AI analysis will be generated here -->
+                </div>
+                <div class="save-section">
+                    <button class="save-btn" onclick="saveAssessment()">💾 SAVE ASSESSMENT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize slider value displays
+        document.querySelectorAll('.scale-input').forEach(slider => {
+            const valueDisplay = document.getElementById(slider.id + '-value');
+            slider.addEventListener('input', () => {
+                valueDisplay.textContent = slider.value;
+            });
+        });
+        
+        function showExplanation(metricId) {
+            const explanation = document.getElementById(metricId + '-explanation');
+            const isVisible = explanation.style.display === 'block';
+            
+            // Hide all other explanations first
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.style.display = 'none';
+            });
+            
+            // Toggle current explanation
+            if (!isVisible) {
+                explanation.style.display = 'block';
+                explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        
+        function runAnalysis() {
+            // Get all metric values
+            const metrics = {
+                identity: parseInt(document.getElementById('identity').value),
+                resentment: parseInt(document.getElementById('resentment').value),
+                values: parseInt(document.getElementById('values').value),
+                bandwidth: parseInt(document.getElementById('bandwidth').value),
+                dopamine: parseInt(document.getElementById('dopamine').value),
+                emotional: parseInt(document.getElementById('emotional').value),
+                mission: parseInt(document.getElementById('mission').value),
+                sleep: parseInt(document.getElementById('sleep').value),
+                energy: parseInt(document.getElementById('energy').value)
+            };
+            
+            // Calculate total score
+            const totalScore = Object.values(metrics).reduce((sum, value) => sum + value, 0);
+            
+            // Update displays
+            updateScoreDisplay(totalScore);
+            updateRadarChart(metrics);
+            generateAIAnalysis(totalScore, metrics);
+            
+            // Show results with animation
+            const resultsSection = document.getElementById('results');
+            resultsSection.style.display = 'block';
+            resultsSection.style.opacity = '0';
+            setTimeout(() => {
+                resultsSection.style.transition = 'opacity 1s ease-in-out';
+                resultsSection.style.opacity = '1';
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+        
+        function updateScoreDisplay(score) {
+            const progressCircle = document.getElementById('total-progress');
+            const scoreText = document.getElementById('total-score');
+            const circumference = 2 * Math.PI * 80;
+            const percentage = (score / 45) * 100;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            // Color based on score range
+            let color = '#ff0066'; // Critical
+            if (score >= 36) color = '#00ff66'; // Strongly aligned
+            else if (score >= 27) color = '#ffff00'; // Mixed
+            else if (score >= 18) color = '#ff9900'; // Danger zone
+            
+            progressCircle.style.stroke = color;
+            progressCircle.style.strokeDasharray = circumference;
+            progressCircle.style.strokeDashoffset = offset;
+            
+            // Animate score counting
+            let currentScore = 0;
+            const scoreInterval = setInterval(() => {
+                currentScore++;
+                scoreText.textContent = currentScore;
+                scoreText.style.color = color;
+                if (currentScore >= score) {
+                    clearInterval(scoreInterval);
+                }
+            }, 30);
+        }
+        
+        function updateRadarChart(metrics) {
+            const canvas = document.getElementById('radarCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 120;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw grid circles
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, (radius / 5) * i, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+            
+            // Metric labels and positions
+            const labels = ['Identity', 'Resentment', 'Values', 'Bandwidth', 'Dopamine', 'Emotional', 'Mission', 'Sleep', 'Energy'];
+            const values = Object.values(metrics);
+            const angles = [];
+            
+            // Calculate angles for each metric
+            for (let i = 0; i < 9; i++) {
+                angles.push((i * 2 * Math.PI) / 9 - Math.PI / 2);
+            }
+            
+            // Draw grid lines
+            ctx.strokeStyle = '#333';
+            angles.forEach(angle => {
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(
+                    centerX + Math.cos(angle) * radius,
+                    centerY + Math.sin(angle) * radius
+                );
+                ctx.stroke();
+            });
+            
+            // Draw labels
+            ctx.fillStyle = '#00ffff';
+            ctx.font = '12px Orbitron';
+            ctx.textAlign = 'center';
+            angles.forEach((angle, i) => {
+                const x = centerX + Math.cos(angle) * (radius + 20);
+                const y = centerY + Math.sin(angle) * (radius + 20);
+                ctx.fillText(labels[i], x, y);
+            });
+            
+            // Draw data polygon
+            ctx.beginPath();
+            ctx.strokeStyle = '#ff00ff';
+            ctx.fillStyle = 'rgba(255, 0, 255, 0.2)';
+            ctx.lineWidth = 3;
+            
+            angles.forEach((angle, i) => {
+                const value = values[i];
+                const x = centerX + Math.cos(angle) * (radius * value / 5);
+                const y = centerY + Math.sin(angle) * (radius * value / 5);
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            
+            ctx.closePath();
+            ctx.stroke();
+            ctx.fill();
+            
+            // Draw data points
+            ctx.fillStyle = '#00ffff';
+            angles.forEach((angle, i) => {
+                const value = values[i];
+                const x = centerX + Math.cos(angle) * (radius * value / 5);
+                const y = centerY + Math.sin(angle) * (radius * value / 5);
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+        
+        function generateAIAnalysis(score, metrics) {
+            const consoleOutput = document.getElementById('console-output');
+            let status, statusStyle, interpretation, strategy, quote, weaknesses;
+            
+            // Analyze weakest areas
+            const metricNames = ['Identity', 'Resentment', 'Values', 'Bandwidth', 'Dopamine', 'Emotional', 'Mission', 'Sleep', 'Energy'];
+            const metricValues = Object.values(metrics);
+            const weakestAreas = metricNames.filter((name, i) => metricValues[i] <= 2);
+            
+            if (score >= 36) {
+                status = "🔥 STRONGLY ALIGNED";
+                statusStyle = "background: linear-gradient(45deg, #00ff66, #00ffff); color: #000;";
+                interpretation = "Today you were in command. Energy, focus, and values aligned. This is how you bend reality. Your mission clarity is strong, and you're operating from your future self.";
+                strategy = "Double down on what worked today. Replicate exact conditions (time structure, mindset, environment). You're in the flow state - maintain this momentum.";
+                quote = "The closer you are to your future self, the less the world can touch you.";
+            } else if (score >= 27) {
+                status = "⚖️ MIXED ZONE";
+                statusStyle = "background: linear-gradient(45deg, #ffff00, #ff9900); color: #000;";
+                interpretation = "You moved forward, but cracks are visible. Something drained you - resentment, noise, or cheap dopamine. The mission is still alive, but needs protection.";
+                strategy = "Identify the leak point. Patch it tomorrow with one deliberate counteraction. Focus on your lowest scoring area first.";
+                quote = "A man who chases two rabbits catches none. Cut the noise before it cuts you.";
+            } else if (score >= 18) {
+                status = "⚠️ DANGER ZONE";
+                statusStyle = "background: linear-gradient(45deg, #ff9900, #ff6600); color: #fff;";
+                interpretation = "Your mission slipped through your fingers today. Alignment fractured, and biology or distractions took the wheel. This is where dreams go to die.";
+                strategy = "Emergency reset tomorrow morning with a single decisive ritual (cold shower, hard writing, focused coding). Force momentum before checking anything else.";
+                quote = "If you fall seven times, rise eight. But rise with fire.";
+            } else {
+                status = "🚨 CRITICAL";
+                statusStyle = "background: linear-gradient(45deg, #ff0066, #cc0044); color: #fff;";
+                interpretation = "You're in freefall. Identity fractured, dopamine hijacked, energy gone. The mission was invisible today. Your enemies are winning.";
+                strategy = "EMERGENCY PROTOCOL: Sleep early tonight. No dopamine triggers. Re-read your WHY. Tomorrow: one mission-critical task before touching anything else.";
+                quote = "In chaos, warriors are born. Your enemies win only when you forget who you are.";
+            }
+            
+            let analysisHTML = `
+                <div class="status-indicator" style="${statusStyle}">${status}</div>
+                
+                <div class="interpretation">
+                    <strong>Analysis:</strong> ${interpretation}
+                </div>
+                
+                <div class="strategy">
+                    <div class="strategy-title">Strategic Directive</div>
+                    ${strategy}
+                </div>
+            `;
+            
+            if (weakestAreas.length > 0) {
+                analysisHTML += `
+                    <div class="weakness-analysis">
+                        <div class="weakness-title">Critical Vulnerabilities Detected</div>
+                        Your weakest areas: <strong>${weakestAreas.join(', ')}</strong>. 
+                        These are your leak points. Tomorrow, guard these dimensions first.
+                    </div>
+                `;
+            }
+            
+            analysisHTML += `
+                <div class="motivational-quote">
+                    "${quote}"
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(0,255,255,0.05); border-radius: 10px;">
+                    <strong style="color: #00ffff;">Mission Status:</strong> 
+                    ${score >= 36 ? 'ON TARGET' : score >= 27 ? 'COURSE CORRECTION NEEDED' : score >= 18 ? 'MISSION DRIFT DETECTED' : 'MISSION COMPROMISED'}
+                </div>
+            `;
+            
+            // Type out the analysis with animation
+            consoleOutput.innerHTML = '';
+            let index = 0;
+            const typeWriter = () => {
+                if (index < analysisHTML.length) {
+                    consoleOutput.innerHTML = analysisHTML.substring(0, index);
+                    index += Math.random() * 3 + 1; // Variable typing speed
+                    setTimeout(typeWriter, 20);
+                } else {
+                    consoleOutput.innerHTML = analysisHTML;
+                }
+            };
+            
+            setTimeout(typeWriter, 500);
+        }
+        
+        function saveAssessment() {
+            const metrics = {
+                identity: parseInt(document.getElementById('identity').value),
+                resentment: parseInt(document.getElementById('resentment').value),
+                values: parseInt(document.getElementById('values').value),
+                bandwidth: parseInt(document.getElementById('bandwidth').value),
+                dopamine: parseInt(document.getElementById('dopamine').value),
+                emotional: parseInt(document.getElementById('emotional').value),
+                mission: parseInt(document.getElementById('mission').value),
+                sleep: parseInt(document.getElementById('sleep').value),
+                energy: parseInt(document.getElementById('energy').value)
+            };
+            
+            const totalScore = Object.values(metrics).reduce((sum, value) => sum + value, 0);
+            const timestamp = new Date().toLocaleString();
+            
+            const assessment = {
+                date: timestamp,
+                metrics: metrics,
+                totalScore: totalScore,
+                maxScore: 45
+            };
+            
+            // Store in memory for this session (no localStorage due to restrictions)
+            window.currentAssessment = assessment;
+            
+            // Create downloadable JSON file
+            const dataStr = JSON.stringify(assessment, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `mission-alignment-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            // Visual feedback
+            const saveBtn = document.querySelector('.save-btn');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = '✅ SAVED';
+            saveBtn.style.background = 'rgba(0, 255, 0, 0.4)';
+            saveBtn.style.borderColor = '#00ff00';
+            
+            setTimeout(() => {
+                saveBtn.textContent = originalText;
+                saveBtn.style.background = 'rgba(255, 255, 0, 0.2)';
+                saveBtn.style.borderColor = '#ffff00';
+            }, 2000);
+        }
+        
+        // Initialize the interface
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add some initial UI effects
+            const metricItems = document.querySelectorAll('.metric-item');
+            metricItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.5s ease-out';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    runAnalysis();
+                } else if (e.ctrlKey && e.key === 's') {
+                    e.preventDefault();
+                    if (window.currentAssessment) {
+                        saveAssessment();
+                    }
+                }
+            });
+        });
+        
+        // Add some dynamic background effects
+        function createFloatingParticles() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '2px';
+                particle.style.height = '2px';
+                particle.style.background = '#00ffff';
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = '0.3';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '-1';
+                
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Animate particles
+                particle.style.animation = `float-particle ${5 + Math.random() * 10}s linear infinite`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Add floating particles animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float-particle {
+                0% {
+                    transform: translateY(100vh) rotate(0deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 0.3;
+                }
+                90% {
+                    opacity: 0.3;
+                }
+                100% {
+                    transform: translateY(-100px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize particles after page load
+        setTimeout(createFloatingParticles, 1000);
+    </script>
+</body>
+</html>
